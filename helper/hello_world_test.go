@@ -3,6 +3,8 @@ package helper
 import (
 	"fmt"
 	"testing"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestHellowWorld(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
@@ -128,3 +130,64 @@ func TestHellowWorldFatal(t *testing.T) { // nama test harus diawali dengan Test
 // FAIL
 // exit status 1
 // FAIL    pzn-belajar-golang-unit-test/helper     0.795s
+
+
+func TestHellowWorldAssertion(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	hasil := HelloWorld("t")
+	assert.Equal(t, "Hello Bob", hasil, "Must be Hello Bob") // (t, "expect", hasil), kalo error akan balikin t.Fail()
+	fmt.Println("Selesai")
+
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run TestHellowWorldAssertion 
+// === RUN   TestHellowWorldAssertion
+//     hello_world_test.go:136: 
+//                 Error Trace:    C:/Users/owi/pzn-belajar-golang-unit-test/helper/hello_world_test.go:136
+//                 Error:          Not equal: 
+//                                 expected: "Hello Bob"
+//                                 actual  : "Hello t"
+                            
+//                                 Diff:
+//                                 --- Expected
+//                                 +++ Actual
+//                                 @@ -1 +1 @@
+//                                 -Hello Bob
+//                                 +Hello t
+//                 Test:           TestHellowWorldAssertion
+//                 Messages:       Must be Hello Bob
+// Selesai
+// --- FAIL: TestHellowWorldAssertion (0.00s)
+// FAIL
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     1.179s
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> 
+
+
+func TestHellowWorldRequire(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	hasil := HelloWorld("t")
+	require.Equal(t, "Hello Bob", hasil, "Must be Hello Bob") // (t, "expect", hasil), kalo error akan balikin t.FailNow()
+	fmt.Println("gw gak di eksekusi")
+
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run TestHellowWorldRequire  
+// === RUN   TestHellowWorldRequire
+//     hello_world_test.go:168: 
+//                 Error Trace:    C:/Users/owi/pzn-belajar-golang-unit-test/helper/hello_world_test.go:168
+//                 Error:          Not equal: 
+//                                 expected: "Hello Bob"
+//                                 actual  : "Hello t"
+                            
+//                                 Diff:
+//                                 --- Expected
+//                                 +++ Actual
+//                                 @@ -1 +1 @@
+//                                 -Hello Bob
+//                                 +Hello t
+//                 Test:           TestHellowWorldRequire
+//                 Messages:       Must be Hello Bob
+// --- FAIL: TestHellowWorldRequire (0.00s)
+// FAIL
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     1.338s
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> 
