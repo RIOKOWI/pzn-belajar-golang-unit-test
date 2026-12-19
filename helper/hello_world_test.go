@@ -1,11 +1,14 @@
 package helper
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestHellowWorld(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
 	testRio := HelloWorld("Rio") // kirim param name
 	if testRio != "Hello Rio" { // kalo hasilnya gak sesuai dengan param yang kita kirim
-		panic("Hasilnya Bukan Hello Rio") // kasih panic/error
+		panic("Hasilnya Bukan Hello Rio") // kasih panic/berhentiin program
 	}
 }
 
@@ -44,7 +47,7 @@ func TestHellowWorld(t *testing.T) { // nama test harus diawali dengan Test dan 
 func TestHellowWorldCoy(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
 	testRio := HelloWorld("Coy") // kirim param name
 	if testRio != "Hello Coy" { // kalo hasilnya gak sesuai dengan param yang kita kirim
-		panic("Hasilnya Bukan Hello Coy") // kasih panic/error
+		panic("Hasilnya Bukan Hello Coy") // kasih panic/berhentiin program
 	}
 }
 
@@ -58,3 +61,70 @@ func TestHellowWorldCoy(t *testing.T) { // nama test harus diawali dengan Test d
 // run semua unit test without enter the directory
 // PS C:\Users\owi\pzn-belajar-golang-unit-test> go test ./...
 // ok      pzn-belajar-golang-unit-test/helper     0.761s
+
+
+
+func TestHellowWorldFail(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	testRio := HelloWorld("Coy") // kirim param name
+	if testRio != "He Coy" { // kalo hasilnya gak sesuai dengan param yang kita kirim
+		t.Fail() // kasih failed tapi lanjut kode program
+	}
+
+	fmt.Println("Unit Test nya sih gagal")
+}
+
+func TestHellowWorldFailNow(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	testRio := HelloWorld("Coy") // kirim param name
+	if testRio != "He Coy" { // kalo hasilnya gak sesuai dengan param yang kita kirim
+		t.FailNow() // code program selnjutnya gak di execute
+	}
+	
+	fmt.Println("Wah gagal")
+}
+
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run TestHellowWorldFail
+// === RUN   TestHellowWorldFail
+// Unit Test nya sih gagal {MASIH DI EXECUTE}
+// --- FAIL: TestHellowWorldFail (0.00s)
+// === RUN   TestHellowWorldFailNow
+// --- FAIL: TestHellowWorldFailNow (0.00s) {GAK LANJUT}
+// FAIL
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     0.758s
+
+
+func TestHellowWorldError(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	testRio := HelloWorld("Coy") // kirim param name
+	if testRio != "He Coy" { // kalo hasilnya gak sesuai dengan param yang kita kirim
+		t.Error("Error nih hasilnya") // sama kayak t.Fail() tapi bisa kirim argument
+	}
+
+	fmt.Println("Unit Test nya sih gagal")
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run=TestHellowWorldError
+// === RUN   TestHellowWorldError
+//     hello_world_test.go:100: Error nih hasilnya
+// Unit Test nya sih gagal
+// --- FAIL: TestHellowWorldError (0.00s)
+// FAIL
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     0.755s
+
+func TestHellowWorldFatal(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
+	testRio := HelloWorld("Coy") // kirim param name
+	if testRio != "He Coy" { // kalo hasilnya gak sesuai dengan param yang kita kirim
+		t.Fatal("Error gamau lanjut ah") // sama kayak t.FailNow() tapi bisa kirim argumen
+	}
+	
+	fmt.Println("Wah gagal")
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run=TestHellowWorldFatal
+// === RUN   TestHellowWorldFatal
+//     hello_world_test.go:118: Error gamau lanjut ah
+// --- FAIL: TestHellowWorldFatal (0.00s)
+// FAIL
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     0.795s
