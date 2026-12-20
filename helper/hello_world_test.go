@@ -272,3 +272,52 @@ func TestSub(t *testing.T){
 // PASS
 // End Test
 // ok      pzn-belajar-golang-unit-test/helper     1.316s
+
+
+
+// TEST TABLE
+func TestTable (t *testing.T){
+	tests := []struct{ // bikin tipe data struct yang menyimpan data ke dalam slice
+		name string
+		request string
+		expected string
+	}{
+		{ // isi data ke slice untuk di test 
+			name: "TestHelloWorld(Rio)",
+			request: "Rio",
+			expected: "Hello Rio",
+		},
+		{
+			name: "TestHelloWorld(Bob)",
+			request: "Bob",
+			expected: "Hello Bob",
+		},
+		{
+			name: "TestHelloWorld(Zeus)",
+			request: "Zeus",
+			expected: "Hello Zeus",
+		},
+	}
+
+	for _, test := range tests { // membuat iterasi test untuk data di dalam slice
+		t.Run(test.name, func(t *testing.T){ // ambil nama sub test dari iterasi + field name di slice
+			hasil := HelloWorld(test.request) // ambil request dari iterasi + field reuqest di slice
+			assert.Equal(t, test.expected, hasil, "Must Be " + test.name); // ambil expected dari iterasi + field expected dari slice
+		})
+	}
+}
+
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v --run=TestTable
+// Connect to Database
+// === RUN   TestTable
+// === RUN   TestTable/TestHelloWorld(Rio)
+// === RUN   TestTable/TestHelloWorld(Bob)
+// === RUN   TestTable/TestHelloWorld(Zeus)
+// --- PASS: TestTable (0.00s)
+//     --- PASS: TestTable/TestHelloWorld(Rio) (0.00s)
+//     --- PASS: TestTable/TestHelloWorld(Bob) (0.00s)
+//     --- PASS: TestTable/TestHelloWorld(Zeus) (0.00s)
+// PASS
+// End Test
+// ok      pzn-belajar-golang-unit-test/helper     1.040s
