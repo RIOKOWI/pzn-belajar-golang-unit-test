@@ -219,3 +219,56 @@ func TestSkip(t *testing.T) {
 // --- SKIP: TestSkip (0.00s)
 // PASS
 // ok      pzn-belajar-golang-unit-test/helper     1.223s
+
+
+func TestSub(t *testing.T){
+	// test di dalem test
+	t.Run("Rio", func(t *testing.T){
+		yo := HelloWorld("Rio")
+		assert.Equal(t, "Hello Rio", yo, "harusnya Hello Rio")
+	})
+
+	t.Run("Achyar", func(t *testing.T){
+		ach := HelloWorld("Achya")
+		require.Equal(t, "Hello Achyar", ach, "harusnya Hello Achyar")
+	})
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v --run=TestSub
+// Connect to Database
+// === RUN   TestSub
+// === RUN   TestSub/Rio
+// === RUN   TestSub/Achyar
+//     hello_world_test.go:232: 
+//                 Error Trace:    C:/Users/owi/pzn-belajar-golang-unit-test/helper/hello_world_test.go:232
+//                 Error:          Not equal: 
+//                                 expected: "Hello Achyar"
+//                                 actual  : "Hello Achya"
+                            
+//                                 Diff:
+//                                 --- Expected
+//                                 +++ Actual
+//                                 @@ -1 +1 @@
+//                                 -Hello Achyar
+//                                 +Hello Achya
+//                 Test:           TestSub/Achyar
+//                 Messages:       harusnya Hello Achyar
+// --- FAIL: TestSub (0.00s)
+//     --- PASS: TestSub/Rio (0.00s)
+//     --- FAIL: TestSub/Achyar (0.00s)
+// FAIL
+// End Test
+// exit status 1
+// FAIL    pzn-belajar-golang-unit-test/helper     1.077s
+
+
+// HANYA RUN SUBTEST NYA AJA
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v --run=TestSub/Rio
+// Connect to Database
+// === RUN   TestSub
+// === RUN   TestSub/Rio
+// --- PASS: TestSub (0.00s)
+//     --- PASS: TestSub/Rio (0.00s)
+// PASS
+// End Test
+// ok      pzn-belajar-golang-unit-test/helper     1.316s
