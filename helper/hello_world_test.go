@@ -2,7 +2,9 @@ package helper
 
 import (
 	"fmt"
+	"runtime"
 	"testing"
+
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -191,3 +193,20 @@ func TestHellowWorldRequire(t *testing.T) { // nama test harus diawali dengan Te
 // exit status 1
 // FAIL    pzn-belajar-golang-unit-test/helper     1.338s
 // PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> 
+
+
+func TestSkip(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Gabisa Run di Windows")
+	}
+
+	result := HelloWorld("Yo")
+	require.Equal(t, "Hello Yo", result)
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run TestSkip
+// === RUN   TestSkip
+//     hello_world_test.go:200: Gabisa Run di Windows
+// --- SKIP: TestSkip (0.00s)
+// PASS
+// ok      pzn-belajar-golang-unit-test/helper     1.223s
