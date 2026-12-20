@@ -9,6 +9,15 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestMain(m *testing.M){ // hanya di jalankan sekali per 1 package
+	// before 
+	fmt.Println("Connect to Database");
+
+	m.Run() // untuk running semua unit test
+
+	fmt.Println("End Test");
+}
+
 func TestHellowWorld(t *testing.T) { // nama test harus diawali dengan Test dan include param pointer testing, juga tidak boleh mengembalikan return value
 	testRio := HelloWorld("Rio") // kirim param name
 	if testRio != "Hello Rio" { // kalo hasilnya gak sesuai dengan param yang kita kirim
