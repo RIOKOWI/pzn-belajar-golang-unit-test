@@ -342,3 +342,31 @@ func BenchmarkHelloWorld(b *testing.B) {
 // PASS
 // End Test
 // ok      pzn-belajar-golang-unit-test/helper     2.590s
+
+
+func BenchmarkHelloWorldSub(b *testing.B) {
+	b.Run("Rio", func(b *testing.B){
+		for i := 0; i < b.N; i++ { // ulangin terus sampai N yang sudah di tentukan oleh benchmark
+			HelloWorld("Rio");
+		}
+	})
+	b.Run("Achyar", func(b *testing.B){
+		for i := 0; i < b.N; i++ { // ulangin terus sampai N yang sudah di tentukan oleh benchmark
+			HelloWorld("Achyar");
+		}
+	})
+
+	// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run=cungpret -bench=BenchmarkHelloWorldSub/Achyar {kalau mau menjalankan 1 sub benchamrk saja}
+	// Connect to Database
+	// goos: windows
+	// goarch: amd64
+	// pkg: pzn-belajar-golang-unit-test/helper
+	// cpu: Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz
+	// BenchmarkHelloWorldSub
+	// BenchmarkHelloWorldSub/Achyar
+	// BenchmarkHelloWorldSub/Achyar-4                 42411968                28.82 ns/op
+	// PASS
+	// End Test
+	// ok      pzn-belajar-golang-unit-test/helper     2.231s
+	
+}

@@ -347,3 +347,21 @@ contoh di file :
 - [helper\hello_world_test.go](helper\hello_world_test.go)
 
 ---
+
+# Sub Benchmark
+## Sub Benchmark
+- Sama seperti testing.T, di testing.B juga kita bisa membuat sub benchmark menggunakan function Run()
+
+
+## Menjalankan Hanya Sub Benchmark
+- Saat kita menjalankan benchmark function, maka semua sub benchmark akan berjalan
+- Namun jika kita ingin menjalankan salah satu sub benchmark saja, kita bisa gunakan perintah :
+```bash
+go test -v -bench=BenchmarkNama/NamaSub
+```
+
+contoh di file :
+- [helper\hello_world_test.go](helper\hello_world_test.go)
+
+
+---
