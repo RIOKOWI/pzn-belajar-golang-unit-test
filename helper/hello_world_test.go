@@ -370,3 +370,50 @@ func BenchmarkHelloWorldSub(b *testing.B) {
 	// ok      pzn-belajar-golang-unit-test/helper     2.231s
 	
 }
+
+
+func BenchmarkHelloWorldTable(b *testing.B) {
+	benchmarks := []struct {
+		name string
+		request string
+	}{
+		{
+			name: "Bench(Kowi)",
+			request: "Kowi",
+		},
+		{
+			name: "Bench(Resbob)",
+			request: "Muhamad Adimas Fidaus",
+		},
+		{
+			name: "Bench(Y)",
+			request: "Ye",
+		},
+	}
+
+	for _, bench := range benchmarks {
+		b.Run(bench.name, func(b *testing.B){
+			for i := 0; i < b.N; i++ { // ulangin terus sampai N yang sudah di tentukan oleh benchmark
+				HelloWorld(bench.request);
+			}
+		})
+	}
+	
+}
+
+// PS C:\Users\owi\pzn-belajar-golang-unit-test\helper> go test -v -run=NotMathUnitTest -bench=BenchmarkHelloWorldTable
+// Connect to Database
+// goos: windows
+// goarch: amd64
+// pkg: pzn-belajar-golang-unit-test/helper
+// cpu: Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz
+// BenchmarkHelloWorldTable
+// BenchmarkHelloWorldTable/Bench(Kowi)
+// BenchmarkHelloWorldTable/Bench(Kowi)-4          34388683                30.33 ns/op
+// BenchmarkHelloWorldTable/Bench(Resbob)
+// BenchmarkHelloWorldTable/Bench(Resbob)-4        41630384                31.31 ns/op
+// BenchmarkHelloWorldTable/Bench(Y)
+// BenchmarkHelloWorldTable/Bench(Y)-4             43377349                32.93 ns/op
+// PASS
+// End Test
+// ok      pzn-belajar-golang-unit-test/helper     5.894s
